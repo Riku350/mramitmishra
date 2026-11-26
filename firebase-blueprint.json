@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A hostel room with per-person/monthly pricing, facilities, and real-time availability status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roomNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roomType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "size": { "type": "string", "maxLength": 60 },
+        "maxGuests": { "type": "number" },
+        "price1": { "type": "number" },
+        "price2": { "type": "number" },
+        "price3": { "type": "number" },
+        "price4": { "type": "number" },
+        "extraPersonPrice": { "type": "number" },
+        "facilities": { "type": "array" },
+        "status": { "type": "string", "enum": ["available", "occupied", "cleaning"] },
+        "description": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["name", "roomNumber", "roomType", "maxGuests", "status", "facilities", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Facility": {
+      "title": "Facility",
+      "description": "A hostel facility or amenity configurable by the admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 500 },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["name", "icon", "enabled", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "A hostel photo belonging to a specific category.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["lodge", "rooms", "bathroom", "parking", "rooftop", "surroundings", "owner"] },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "description": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["title", "category", "imageUrl", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "LodgeRule": {
+      "title": "LodgeRule",
+      "description": "A student-friendly hostel rule with short Hindi/Hinglish text, English label, icon, optional highlight tags, and ordering.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 800 },
+        "englishLabel": { "type": "string", "maxLength": 140 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "variant": { "type": "string", "enum": ["default", "important", "warning"] },
+        "category": { "type": "string", "maxLength": 60 },
+        "highlights": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["title", "enabled", "sortOrder", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "GeneralSettings": {
+      "title": "GeneralSettings",
+      "description": "General branding, welcome text, home content, default pricing structure, and check-in/out settings.",
+      "type": "object",
+      "properties": {
+        "lodgeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lodgeNameHindi": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "introGreeting": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "introSubtitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "welcomeBannerText": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "homeTagline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "aboutLodge": { "type": "string", "maxLength": 2000 },
+        "heroImageUrl": { "type": "string", "maxLength": 2000 },
+        "startingPrice": { "type": "number" },
+        "priceNote": { "type": "string", "maxLength": 400 },
+        "defaultPrice1": { "type": "number" },
+        "defaultPrice2": { "type": "number" },
+        "defaultPrice3": { "type": "number" },
+        "defaultPrice4": { "type": "number" },
+        "checkInTime": { "type": "string", "maxLength": 60 },
+        "checkOutTime": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["lodgeName", "lodgeNameHindi", "updatedAt", "updatedBy"]
+    },
+    "ContactSettings": {
+      "title": "ContactSettings",
+      "description": "Public business contact details for the hostel.",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "otherInfo": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["updatedAt", "updatedBy"]
+    },
+    "LocationSettings": {
+      "title": "LocationSettings",
+      "description": "Public hostel address and Google Maps navigation link.",
+      "type": "object",
+      "properties": {
+        "address": { "type": "string", "maxLength": 500 },
+        "landmark": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 100 },
+        "googleMapsUrl": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["updatedAt", "updatedBy"]
+    },
+    "ParkingSettings": {
+      "title": "ParkingSettings",
+      "description": "Parking availability, capacity, rules, and charges.",
+      "type": "object",
+      "properties": {
+        "available": { "type": "boolean" },
+        "headline": { "type": "string", "maxLength": 200 },
+        "bikeParking": { "type": "boolean" },
+        "carParking": { "type": "boolean" },
+        "capacity": { "type": "string", "maxLength": 120 },
+        "rules": { "type": "string", "maxLength": 800 },
+        "extraCharge": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["available", "bikeParking", "carParking", "updatedAt", "updatedBy"]
+    },
+    "RooftopSettings": {
+      "title": "RooftopSettings",
+      "description": "Rooftop terrace description, features, and showcase photo.",
+      "type": "object",
+      "properties": {
+        "available": { "type": "boolean" },
+        "headline": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "features": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["available", "features", "updatedAt", "updatedBy"]
+    },
+    "OwnerProfile": {
+      "title": "OwnerProfile",
+      "description": "Public profile of the hostel owner/warden (Amit Mishra).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoUrl": { "type": "string", "maxLength": 2000 },
+        "about": { "type": "string", "maxLength": 1500 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["name", "role", "updatedAt", "updatedBy"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private student room inquiry/booking record isolated to creator and admin.",
+      "type": "object",
+      "properties": {
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "guestPhone": { "type": "string", "maxLength": 25 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "roomName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guestsCount": { "type": "number" },
+        "checkInDate": { "type": "string", "maxLength": 30 },
+        "checkOutDate": { "type": "string", "maxLength": 30 },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "checked_in", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guestName", "roomName", "guestsCount", "status", "userId", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account metadata strictly isolated to self or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist document mapping UID to verified administrator privilege.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Publicly readable room catalog with rent details and live availability; writable only by verified admins."
+    },
+    "/facilities/{facilityId}": {
+      "schema": { "$ref": "#/entities/Facility" },
+      "description": "Publicly readable hostel facilities list; writable only by verified admins."
+    },
+    "/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Publicly readable photo gallery categorized by area; writable only by verified admins."
+    },
+    "/rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/LodgeRule" },
+      "description": "Publicly readable student hostel rules; writable only by verified admins."
+    },
+    "/settings/general": {
+      "schema": { "$ref": "#/entities/GeneralSettings" },
+      "description": "General hostel branding, welcome copy, and pricing defaults."
+    },
+    "/settings/contact": {
+      "schema": { "$ref": "#/entities/ContactSettings" },
+      "description": "Public hostel business contact details."
+    },
+    "/settings/location": {
+      "schema": { "$ref": "#/entities/LocationSettings" },
+      "description": "Public hostel address and Google Maps link."
+    },
+    "/settings/parking": {
+      "schema": { "$ref": "#/entities/ParkingSettings" },
+      "description": "Hostel parking configuration."
+    },
+    "/settings/rooftop": {
+      "schema": { "$ref": "#/entities/RooftopSettings" },
+      "description": "Hostel rooftop details."
+    },
+    "/owner/profile": {
+      "schema": { "$ref": "#/entities/OwnerProfile" },
+      "description": "Hostel owner/warden profile."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private student room booking records isolated to the booking creator and verified admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account records strictly isolated to owner or verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist records managed exclusively by verified admins."
+    }
+  }
+}
